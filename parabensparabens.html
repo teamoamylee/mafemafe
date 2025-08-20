@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parabéns, meu amor!</title>
+  <style>
+    :root {
+      --pink: #FFB6C1;
+      --light-pink: #FFCCCC;
+      --font-color: #333;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background-color: var(--light-pink);
+      color: var(--font-color);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      flex-direction: column;
+      text-align: center;
+    }
+    .container {
+      background-color: var(--pink);
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+      width: 320px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    }
+    h1 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    button {
+      background-color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+    button:hover {
+      background-color: var(--pink);
+    }
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+    .tab-btn {
+      background-color: white;
+      border: none;
+      border-radius: 10px 10px 0 0;
+      padding: 10px 20px;
+      margin: 0 2px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: background-color 0.3s, font-weight 0.3s;
+    }
+    .tab-btn.active,
+    .tab-btn:hover {
+      background-color: var(--pink);
+      font-weight: bold;
+    }
+    .tab-content {
+      display: block;
+      padding: 10px 0;
+    }
+    .tab-content.hidden {
+      display: none;
+    }
+    #buttons-container {
+      display: flex;
+      flex-direction: column;
+      align-items:;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Feliz Aniversário, Maria Fernanda! 🎀</h1>
+    <div class="tabs">
+      <button class="tab-btn" onclick="showTab('mensagem')">Mensagem</button>
+      <button class="tab-btn" onclick="showTab('presente')">Presente</button>
+      <button class="tab-btn" onclick="showTab('surpresa')">Surpresa</button>
+    </div>
+    <div id="mensagem" class="tab-content">
+      <p class="mensagem">Que seu dia seja tão especial quanto você!<br>Desejo muita alegria, amor e sonhos realizados!</p>
+    </div>
+      <h2>Parabéns, você recebeu <span class="valor">120 reais!</span> 🎁</h2>
+    </div>
+    <div id="surpresa" class="tab-content hidden">
+      <div id="question-container"></div>
+      <div id="buttons-container"></div>
+    </div>
+  </div>
+  <script>
+    // Abas
+    function showTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(function(tab) {
+        tab.classList.add('hidden');
+      });
+      document.getElementById(tabId).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(function(btn) {
+        btn.classList.remove('active');
+        if (btn.textContent.toLowerCase() === tabId) btn.classList.add('active');
+      });
+    }
+    showTab('mensagem');
+
+    // Quiz
+    const questions = [
+      {
+        question: "Você me ama?",
+        options: ["Sim", "Não"]
+      },
+      {
+        question: "Hoje é um dia muito especial! Você sabe a razão?",
+        options: ["Sim", "Não"]
+      },
+      {
+        question: "É seu aniversário!",
+        options: ["Ok"]
+      },
+      {
+        question: "Parabéns pelos 18 anos, vida!",
+        options: ["Ok"]
+      },
+      {
+        question: "Já podemos beber e farrear rs",
+        options: ["Sim", "Claro"]
+      },
+      {
+        question: "Para comemorar essa data especial, eu tenho um presente para você!",
+        options: ["Continue"]
+      },
+      {
+        question: "Parabéns! Você desbloqueou 120 reais!",
+        options: ["Obrigada"]
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+
+    function showQuestion() {
+      const questionContainer = document.getElementById('question-container');
+      const buttonsContainer = document.getElementById('buttons-container');
+      questionContainer.innerHTML = '';
+      buttonsContainer.innerHTML = '';
+
+      if (currentQuestionIndex < questions.length) {
+        const currentQuestion = questions[currentQuestionIndex];
+        const questionElement = document.createElement('h2');
+        questionElement.textContent = currentQuestion.question;
+        questionContainer.appendChild(questionElement);
+
+        currentQuestion.options.forEach(option => {
+          const button = document.createElement('button');
+          button.textContent = option;
+          button.onclick = handleAnswer;
+          buttonsContainer.appendChild(button);
+        });
+      } else {
+        questionContainer.innerHTML = "<h2>Fim! Feliz aniversário! 🎉</h2>";
+        const restartBtn = document.createElement('button');
+        restartBtn.textContent = "Recomeçar";
+        restartBtn.onclick = restartQuiz;
+        buttonsContainer.appendChild(restartBtn);
+      }
+    }
+
+    function handleAnswer() {
+      currentQuestionIndex++;
+      showQuestion();
+    }
+
+    function restartQuiz() {
+      currentQuestionIndex = 0;
+      showQuestion();
+    }
+
+    // Só inicia o quiz quando a aba "Surpresa" for aberta
+    document.querySelector('.tab-btn:nth-child(3)').addEventListener('click', function() {
+      currentQuestionIndex = 0;
+      showQuestion();
+    });
+  </script>
+</body>
+</html>
